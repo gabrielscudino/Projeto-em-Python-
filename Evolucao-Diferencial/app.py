@@ -18,8 +18,6 @@ st.markdown('''<style>.block-container{padding-top:2rem;max-width:1500px} [data-
 st.caption('UFES  ·  OTIMIZAÇÃO NÃO LINEAR  ·  SAPONIFICAÇÃO')
 st.title('Laboratório de Evolução Diferencial')
 st.write('Acompanhe a busca pelos parâmetros cinéticos da reação, usando os 34 dados experimentais do Grupo 2.')
-st.markdown('**Projeto acadêmico — Grupo 2 | Engenharia Química · UFES, Campus Alegre**')
-st.caption('Integrantes: Andresa Gonçalves Zape · Gabriel Scudino Freitas · Leticia Scaramussa Souza · Weverton Gonçalves Ewald')
 
 
 @st.cache_data(show_spinner=False)
@@ -51,6 +49,10 @@ with st.sidebar:
     st.caption('Atualização dos gráficos: 2,5 s / 1,5 s / 1 s. Para percorrer a busca mais rapidamente, selecione Por geração.')
     zoom=st.checkbox('Aproximar região da população',value=False)
     st.caption('A versão padrão reproduz a configuração manual do notebook. Alterar os parâmetros cria novos experimentos.')
+    st.divider()
+    st.markdown('**Desenvolvido por**')
+    st.markdown('Andresa Gonçalves Zape  \nGabriel Scudino Freitas  \nLeticia Scaramussa Souza  \nWeverton Gonçalves Ewald')
+    st.caption('Grupo 2 · Engenharia Química · UFES, Campus Alegre')
 
 NP=int(NP); geracoes=int(geracoes)
 config=(seed,NP,F,CR,geracoes)
