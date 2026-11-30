@@ -16,7 +16,7 @@ def run(seed,NP,F,CR,geracoes): return simular(seed,NP,F,CR,geracoes)
 
 @st.cache_data(show_spinner=False)
 def surface():
-    xs=np.linspace(*LIMITES[0],120); ys=np.linspace(*LIMITES[1],90)
+    xs=np.linspace(*LIMITES[0],80); ys=np.linspace(*LIMITES[1],60)
     z=np.array([[np.log10(objetivo([x,y])) for x in xs] for y in ys])
     return xs,ys,z
 
@@ -37,6 +37,7 @@ with st.sidebar:
     auto=st.toggle('Reproduzir automaticamente',value=False)
     mode=st.radio('Avanço automático',['Etapa por etapa','Por avaliação','Por geração'],index=0)
     speed=st.select_slider('Velocidade',['Lenta','Normal','Rápida'],value='Normal')
+    st.caption('Atualização dos gráficos: 2,5 s / 1,5 s / 1 s. Para percorrer a busca mais rapidamente, selecione Por geração.')
     zoom=st.checkbox('Aproximar região da população',value=False)
     st.caption('A versão padrão reproduz a configuração manual do notebook. Alterar os parâmetros cria novos experimentos.')
 
@@ -85,14 +86,17 @@ def population_plot(P,V,e,phase,best):
     fig.update_xaxes(title='ln(k)',range=xr);fig.update_yaxes(title='n',range=yr)
     return layout(fig,420)
 
-interval={'Lenta':1.2,'Normal':.6,'Rápida':.2}[speed] if auto else None
+interval={'Lenta':2.5,'Normal':1.5,'Rápida':1.0}[speed] if auto and st.session_state.ed_step < maxstep else None
 
 @st.fragment(run_every=interval)
 def laboratorio():
-    if auto:
+    if auto and interval is not None:
         if mode=='Etapa por etapa': advance()
         elif mode=='Por avaliação': next_eval()
         else: next_gen()
+    # Encerra as atualizações automáticas quando o orçamento é atingido.
+    if interval is not None and st.session_state.ed_step >= maxstep:
+        st.rerun()
     step=st.session_state.ed_step; q,phase=divmod(step,4)
     P=trace['pops'][q]; V=trace['scores'][q]; best=trace['best_points'][q]; bestj=float(trace['history'][NP+q-1]); e=trace['events'][q] if q<N else None
     buttons=st.columns(6)

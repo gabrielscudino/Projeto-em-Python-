@@ -4,3 +4,8 @@ backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F5F5F2"
 textColor = "#191919"
 font = "sans serif"
+
+# Contorna falhas de sincronização do cache de mensagens WebSocket.
+# Não afeta st.cache_data nem o cálculo da Evolução Diferencial.
+[global]
+minCachedMessageSize = 1e12
