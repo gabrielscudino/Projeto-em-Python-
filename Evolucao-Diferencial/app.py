@@ -1,3 +1,11 @@
+# Projeto acadêmico: UFES — Campus Alegre | Engenharia Química
+# Disciplina: Otimização Não Linear | Grupo 2
+# Andresa Gonçalves Zape
+# Gabriel Scudino Freitas
+# Leticia Scaramussa Souza
+# Weverton Gonçalves Ewald
+# Simulador interativo adaptado do notebook do grupo com auxílio do ChatGPT.
+
 import streamlit as st
 import numpy as np
 import pandas as pd
@@ -10,6 +18,9 @@ st.markdown('''<style>.block-container{padding-top:2rem;max-width:1500px} [data-
 st.caption('UFES  ·  OTIMIZAÇÃO NÃO LINEAR  ·  SAPONIFICAÇÃO')
 st.title('Laboratório de Evolução Diferencial')
 st.write('Acompanhe a busca pelos parâmetros cinéticos da reação, usando os 34 dados experimentais do Grupo 2.')
+st.markdown('**Projeto acadêmico — Grupo 2 | Engenharia Química · UFES, Campus Alegre**')
+st.caption('Integrantes: Andresa Gonçalves Zape · Gabriel Scudino Freitas · Leticia Scaramussa Souza · Weverton Gonçalves Ewald')
+
 
 @st.cache_data(show_spinner=False)
 def run(seed,NP,F,CR,geracoes): return simular(seed,NP,F,CR,geracoes)

@@ -15,6 +15,18 @@ Engenharia Química · UFES · Grupo 2
 
 </div>
 
+## Autoria do projeto acadêmico
+
+**Grupo 2 — Engenharia Química, UFES Campus Alegre**  
+Disciplina: Otimização Não Linear.
+
+- Andresa Gonçalves Zape
+- Gabriel Scudino Freitas
+- Leticia Scaramussa Souza
+- Weverton Gonçalves Ewald
+
+Simulador interativo adaptado do notebook do grupo com auxílio do ChatGPT.
+
 ## Sobre o projeto
 
 Simulador didático da estratégia **DE/rand/1/bin**, aplicado à estimação dos parâmetros cinéticos da saponificação do acetato de etila com NaOH. Utiliza os 34 pontos experimentais e a calibração incorporados ao notebook acadêmico do Grupo 2.
