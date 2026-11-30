@@ -1,6 +1,6 @@
 <div align="center">
 
-# Laboratório de Evolução Diferencial
+# Laboratório de Otimização Não Linear
 
 **Otimização não linear aplicada à cinética química**
 
@@ -32,6 +32,10 @@ Simulador interativo adaptado do notebook do grupo com auxílio do ChatGPT.
 Simulador didático da estratégia **DE/rand/1/bin**, aplicado à estimação dos parâmetros cinéticos da saponificação do acetato de etila com NaOH. Utiliza os 34 pontos experimentais e a calibração incorporados ao notebook acadêmico do Grupo 2.
 
 O aplicativo permite acompanhar cada operação do algoritmo manual sem utilizar derivadas. A população é atualizada imediatamente após cada seleção.
+
+## Métodos disponíveis
+
+Escolha **Evolução Diferencial** ou **Gradiente Conjugado** no menu lateral do aplicativo. O CG usa o SciPy e permite alternar entre o gradiente analítico do notebook original e o gradiente numérico (sem `jac`). Exibe as iteradas aceitas, o histórico de avaliações de J, o gradiente e o ajuste cinético, além de comparar os quatro pontos iniciais. As contagens de avaliações podem variar com a versão do SciPy e com o tipo de gradiente. O mapa de J e os diagnósticos visuais são calculados separadamente.
 
 ## Laboratório interativo
 
@@ -96,7 +100,11 @@ A concordância fornece evidência de robustez numérica nas condições testada
 
 ```text
 Evolucao-Diferencial/
-├── app.py                  # Interface Streamlit e gráficos Plotly
+├── app.py                  # Navegação entre os métodos
+├── ed_page.py              # Interface de Evolução Diferencial
+├── cg_page.py              # Interface do Gradiente Conjugado
+├── cg_core.py              # SciPy CG e rastreamento
+├── test_cg.py              # Testes numéricos do CG
 ├── ed_core.py              # Dados, modelo cinético e algoritmo
 ├── requirements.txt        # Dependências
 ├── .streamlit/config.toml  # Tema para execução local
@@ -121,6 +129,7 @@ Para verificar os resultados numéricos:
 
 ```bash
 python test_ed.py
+python test_cg.py
 ```
 
 ## Publicação no Streamlit Community Cloud
@@ -143,7 +152,7 @@ O link acima abre o serviço de hospedagem, não um aplicativo já publicado. A 
 
 ## Notas técnicas
 
-- O aplicativo usa a implementação manual de DE, não a função de otimização do SciPy.
+- A página ED usa a implementação manual de DE; a página CG usa scipy.optimize.minimize.
 - As avaliações usadas para desenhar o mapa da função objetivo são diagnósticas e não entram no orçamento da otimização.
 - O histórico é calculado antes de ser reproduzido na interface, permitindo navegar para trás e para frente.
 - Alterar os parâmetros cria um novo experimento.
